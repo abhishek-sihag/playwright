@@ -1,9 +1,12 @@
-import {test as base, Browser, Page} from '@playwright/test';
+import {test as base, Browser, Page, request} from '@playwright/test';
+import { SoftPracPage } from '../tests/softpractest/pages/SoftPracPage';
+import { LoginPage } from '../tests/softpractest/pages/LoginPage';
+import { config } from '../config/env';
+import { AutoTestPage } from '../tests/autotestui/page/AutoTestPage';
 
-type MyFixtures = {
+export type MyFixtures = {
     autotest : Browser;
-    pracPage : Page;
-    softPage : Page;
+    pracPage : AutoTestPage;
 };
 
 
@@ -15,14 +18,9 @@ export const test = base.extend<MyFixtures> ({
         //await use(page);
     },
 
-    pracPage : async ({page}, use) => {
+    pracPage : async ({page, request}, use) => {
         await page.goto('/');
-        await use(page);
-    },
-
-    softPage : async ({page}, use) => {
-        await page.goto('/');
-        await use(page);
+        await use(new AutoTestPage(page, request));
     }
 });
 

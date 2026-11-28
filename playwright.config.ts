@@ -1,11 +1,13 @@
 import { defineConfig, devices } from '@playwright/test';
-
+import path from 'path';
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
 import dotenv from 'dotenv';
 dotenv.config();
+dotenv.config({ path: path.resolve(__dirname, `.env.${process.env.ENV ?? 'dev'}`) });
+dotenv.config({ path: path.resolve(__dirname, '.env') });
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
@@ -27,14 +29,23 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 4 : 0,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  // Reporter configuration
+  reporter: [
+    ['list'],
+    ['html', { outputFolder: 'playwright-report', open: 'never' }],
+    ['json', { outputFile: 'test-results/results.json' }],
+    ...(process.env.ALLURE_RESULTS
+      ? [['allure-playwright', { outputFolder: 'allure-results' }] as any]
+      : []),
+  ],
+
+  // Global setup and teardown
+  globalSetup: './config/global-setup.ts',
+  globalTeardown: './config/global-teardown.ts',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
-
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    baseURL: process.env.BASE_URL || 'https://testautomationpractice.blogspot.com/',
+    baseURL: process.env.BASE_URL || 'https://practicesoftwaretesting.com',
     extraHTTPHeaders: {
       'Content-Type': 'application/json'
     },
@@ -42,15 +53,25 @@ export default defineConfig({
     ignoreHTTPSErrors: true,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
+    actionTimeout: 15_000,
+    navigationTimeout: 30_000,
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+
+    {
       name: 'UI',
-      testDir: './tests/autotestui',
+      testMatch: 'tests/softpractest/**/*.spec.ts',
       use: {
         ...devices['Desktop Chrome'],
+        baseURL: 'https://practicesoftwaretesting.com',
+        storageState: 'test-results/.auth/customer.json',
         headless: true,
         screenshot: 'only-on-failure',
         video: 'retain-on-failure'
@@ -62,6 +83,18 @@ export default defineConfig({
       testDir: './tests/apiTest',
       use: {
         // ❌ no browser settings here
+      }
+    },
+
+    {
+      name: 'UI2',
+      testMatch: 'tests/autotestui/**/*.spec.ts',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: 'https://testautomationpractice.blogspot.com/',
+        headless: true,
+        screenshot: 'only-on-failure',
+        video: 'retain-on-failure'
       }
     }
     // {
@@ -99,6 +132,7 @@ export default defineConfig({
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
   ],
+  outputDir: 'test-results',
 
   /* Run your local dev server before starting the tests */
   // webServer: {
