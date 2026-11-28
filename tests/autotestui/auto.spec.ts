@@ -1,33 +1,34 @@
 import {test, expect} from '../../fixtures/baseFixtures';
-import { AutoTestPage } from './page/autotestprac';
 import {readExcel} from '../../utils/excelReader';
+import { AutoTestPage } from './page/AutoTestPage';
 
 const testData = readExcel('test-data/form_data_20_rows.xlsx');
 
-// test.describe('Auto Test Practice', () => {
-//     testData.forEach((data: any, index: number) => {
-//         test(`Auto Test #${index+1} - #${data.name}`, async ({pracPage}) => {
-//             const autotestprac = new AutoTestPage(pracPage);
-//             await autotestprac.enterName(data.name);
-//             await autotestprac.enterEmail(data.email);
-//             await autotestprac.enterAddress(data.address);
-//             await autotestprac.enterPhone(data.phone);
-//             await autotestprac.selectCountry(data.country);
-//             await autotestprac.clickStart();
-//             await autotestprac.clickStop();
-//             await autotestprac.clickSubmit();
-//             await autotestprac.slidePlease();
-//             expect(await autotestprac.clickScrollAndSelect()).toBeTruthy();
-//             await autotestprac.enterShadowDomText(data.shadowDom);
-//             console.log(await autotestprac.getShadowDomInputValue());
-//             await autotestprac.clickBlog();
-//         });
-//     });
-// });
-
 test.describe('Auto Test Practice', () => {
-    test('Auto Test 1', async ({pracPage, request}) => {
-        const autotestprac = new AutoTestPage(pracPage, request);
+    testData.forEach((data: any, index: number) => {
+        test(`Auto Test #${index+1} - #${data.name}`, async ({page, request}) => {
+            const autotestprac = new AutoTestPage(page, request);
+            await autotestprac.enterName(data.name);
+            await autotestprac.enterEmail(data.email);
+            await autotestprac.enterAddress(data.address);
+            await autotestprac.enterPhone(data.phone);
+            await autotestprac.selectCountry(data.country);
+            await autotestprac.clickStart();
+            await autotestprac.clickStop();
+            await autotestprac.clickSubmit();
+            await autotestprac.slidePlease();
+            expect(await autotestprac.clickScrollAndSelect()).toBeTruthy();
+            await autotestprac.enterShadowDomText(data.shadowDom);
+            console.log(await autotestprac.getShadowDomInputValue());
+            await autotestprac.clickBlog();
+        });
+    });
+});
+
+test.describe('Auto Test Practice @smoke', () => {
+    test('Auto Test 1', async ({page, request}) => {
+        const autotestprac = new AutoTestPage(page, request);
+        await autotestprac.goto();
         await autotestprac.enterName('Aparik');
         await autotestprac.enterEmail('aprik@gmail.com');
         await autotestprac.enterAddress('101 Boston US 11123');

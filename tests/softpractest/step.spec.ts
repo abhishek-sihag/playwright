@@ -9,7 +9,7 @@ test.describe('Test', () => {
     await page.locator('[data-test="sort"]').selectOption('Price (High - Low)');
     }
 
-    test('step 1', async ({page}) => {
+    test('sort the prodicts @smoke', async ({page}) => {
         await sortPro(page);
     });
 
@@ -19,13 +19,13 @@ test.describe('Test', () => {
         await expect(page.locator('[data-test="product-price"]').first()).toHaveText('$89.55');
     }
 
-    test('step 2', async ({page}) => {
+    test('verify the product max price slide afterwards @smoke', async ({page}) => {
         await sortPro(page);
         await expect(page.locator('[data-test="product-price"]').first()).toBeVisible();
         await expect(page.locator('[data-test="product-price"]').first()).toHaveText('$89.55');
     });
 
-    test('step 3', async ({page}) => {
+    test('rating visible on ui @smoke', async ({page}) => {
         await productPrice(page);
         await expect(page.locator('[data-test="co2-rating-badge"]').first()).toBeVisible();
         await page.locator('[data-test="co2-rating-badge"]').first().hover();

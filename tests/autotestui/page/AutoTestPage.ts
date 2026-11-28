@@ -36,6 +36,10 @@ export class AutoTestPage {
 
     links = () => this.page.locator('a[href]').all();
 
+    async goto() {
+        await this.page.goto('/');
+    }
+
     async enterName(text: string) {
         await this.name().fill(text);
     }

@@ -56,7 +56,7 @@ export const test = base.extend<ApiFix> ({
             }
             }
         );
-        await use(await res.status());
+        await use(res.status());
     },
 });
 

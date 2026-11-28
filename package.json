@@ -3,19 +3,50 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --project=chromium-ui",
+    "test:api": "playwright test --project=api",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:auth": "playwright test tests/ui/auth --project=chromium-ui",
+    "test:products": "playwright test tests/ui/products --project=chromium-ui",
+    "test:cart": "playwright test tests/ui/cart --project=chromium-ui",
+    "test:api:auth": "playwright test tests/api/auth --project=api",
+    "test:api:products": "playwright test tests/api/products --project=api",
+    "codegen": "playwright codegen https://practicesoftwaretesting.com",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix",
+    "format": "prettier --write \"**/*.ts\"",
+    "type-check": "tsc --noEmit",
+    "clean": "rimraf test-results playwright-report"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@playwright/test": "^1.58.0",
-    "@types/node": "^25.1.0"
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^25.1.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0"
   },
   "dependencies": {
+    "@faker-js/faker": "^10.3.0",
+    "@playwright/test": "^1.44.0",
+    "@types/node": "^20.12.12",
     "ajv": "^8.20.0",
+    "allure-playwright": "^3.0.0-beta.5",
     "csv-parse": "^7.0.2",
     "dotenv": "^17.2.3",
+    "eslint": "^9.3.0",
+    "faker-js": "^1.0.0",
     "lts": "^2.0.0",
+    "prettier": "^3.2.5",
+    "rimraf": "^5.0.7",
+    "typescript": "^5.4.5",
     "xlsx": "^0.18.5"
   }
 }

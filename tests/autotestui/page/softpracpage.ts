@@ -1,18 +1,19 @@
 import { Page } from "@playwright/test";
 
 export class SoftPracPage {
-    constructor(private page: Page){}
+    constructor(private page: Page) { }
 
     home = () => this.page.locator("a[data-test='nav-home']");
-    contact = () => this.page.getByRole('link', {name: 'Contact'});
+    contact = () => this.page.getByRole('link', { name: 'Contact' });
     boltCutter = () => this.page.getByText('Bolt Cutters');
     addToCart = () => this.page.getByText('Add to Cart');
     sort = () => this.page.locator('[data-test="sort"]');
+    priceSliderMax = () => this.page.getByRole('slider', { name: 'ngx-slider-max' });
 
     async goto() {
         await this.page.goto('https://practicesoftwaretesting.com/');
     }
-    
+
     async clickHome() {
         await this.home().click();
     }
@@ -25,10 +26,10 @@ export class SoftPracPage {
         //await this.page.waitForResponse('**/products?sort**');
         await this.page.pause();
         await this.sort().selectOption('Price (High - Low)');
-        await this.page.getByTestId('product-price').first().waitFor({state: 'visible'});
+        await this.page.getByTestId('product-price').first().waitFor({ state: 'visible' });
     }
 
-    async addBoltToCart() : Promise<string> {
+    async addBoltToCart(): Promise<string> {
         await this.boltCutter().click();
         await this.addToCart().click();
         return this.page.getByRole('alert').innerText();
@@ -43,13 +44,22 @@ export class SoftPracPage {
         });
     }
 
-    async brokenLinks() : Promise<number> {
+    async slideMaxPrice(): Promise<string | null> {
+        await this.priceSliderMax().focus();
+        for (let i = 0; i < 10; i++) {
+
+            await this.page.keyboard.press('ArrowRight');
+        }
+        return await this.priceSliderMax().getAttribute('aria-valuetext');
+    }
+
+    async brokenLinks(): Promise<number> {
         const urls = await this.page.getByRole('link').all();
         let bl = 0;
-        for(let url of urls){
+        for (let url of urls) {
             let link = await url.getAttribute('href');
-            const status = (await this.page.request.get(link!, {failOnStatusCode: false})).status();
-            if(status >= 400){
+            const status = (await this.page.request.get(link!, { failOnStatusCode: false })).status();
+            if (status >= 400) {
                 bl++;
             }
         }

@@ -20,5 +20,6 @@
     "pages",
     "utils",
     "playwright.config.ts", 
-    "fixtures/baseFixtures.ts"  ]
+    "fixtures/baseFixtures.ts",
+    "fixtures/softprac.fixtures.ts"  ]
 }
