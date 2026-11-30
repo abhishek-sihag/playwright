@@ -18,10 +18,41 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npx playwright test
+      run: npx playwright test --reporter=list,html,json
+      env:
+        PLAYWRIGHT_JSON_OUTPUT_NAME: results.json
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
         name: playwright-report
         path: playwright-report/
         retention-days: 30
+    - name: Publish test summary
+      if: ${{ !cancelled() }}
+      run: |
+        if [ ! -f results.json ]; then
+          echo "### Playwright Test Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "No results.json found; tests may have failed before execution." >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
+
+        PASSED=$(jq '.stats.expected' results.json)
+        FAILED=$(jq '.stats.unexpected' results.json)
+        FLAKY=$(jq '.stats.flaky' results.json)
+        SKIPPED=$(jq '.stats.skipped' results.json)
+        TOTAL=$((PASSED + FAILED + FLAKY + SKIPPED))
+        DURATION=$(jq '.stats.duration / 1000 | floor' results.json)
+
+        {
+          echo "### Playwright Test Summary"
+          echo ""
+          echo "| Status | Count |"
+          echo "| --- | ---: |"
+          echo "| ✅ Passed | $PASSED |"
+          echo "| ❌ Failed | $FAILED |"
+          echo "| ⚠️ Flaky | $FLAKY |"
+          echo "| ⏭️ Skipped | $SKIPPED |"
+          echo "| **Total** | **$TOTAL** |"
+          echo ""
+          echo "Duration: ${DURATION}s"
+        } >> "$GITHUB_STEP_SUMMARY"
