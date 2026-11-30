@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures/ApiFixtures';
 import Ajv from 'ajv';
-import * as schema from './schema/product.json'; // Import your schema
+import * as schema from '../../schemas/product.json'; // Import your schema
 
 //For schema validation
 const ajv = new Ajv();

@@ -1,12 +1,12 @@
 import {test, expect} from '../../fixtures/baseFixtures';
 import {readExcel} from '../../utils/excelReader';
-import { AutoTestPage } from './page/AutoTestPage';
+import { AutoTestPage } from '../../pages/AutoTestPage';
 
 const testData = readExcel('test-data/form_data_20_rows.xlsx');
 
 test.describe('Auto Test Practice', () => {
     testData.forEach((data: any, index: number) => {
-        test(`Auto Test #${index+1} - #${data.name}`, async ({page, request}) => {
+        test(`Auto Test #[TC_AT_${index+1}] - #${data.name}`, async ({page, request}) => {
             const autotestprac = new AutoTestPage(page, request);
             await autotestprac.enterName(data.name);
             await autotestprac.enterEmail(data.email);
@@ -26,7 +26,7 @@ test.describe('Auto Test Practice', () => {
 });
 
 test.describe('Auto Test Practice @smoke', () => {
-    test('Auto Test 1', async ({page, request}) => {
+    test('[TEST_AUTO]', async ({page, request}) => {
         const autotestprac = new AutoTestPage(page, request);
         await autotestprac.goto();
         await autotestprac.enterName('Aparik');

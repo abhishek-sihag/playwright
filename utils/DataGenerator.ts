@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker';
-import { ContactMessage } from '../types';
+import { ContactMessage } from '../tests/types';
 
 /**
  * DataGenerator provides factory methods for creating
