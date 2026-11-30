@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { BasePage } from "../../base/BasePage";
+import { BasePage } from "../pages/base/BasePage";
 
 export class SoftPracPage extends BasePage {
 

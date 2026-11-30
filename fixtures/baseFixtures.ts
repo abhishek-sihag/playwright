@@ -2,7 +2,7 @@ import {test as base, Browser, Page, request} from '@playwright/test';
 import { SoftPracPage } from '../tests/softpractest/pages/SoftPracPage';
 import { LoginPage } from '../tests/softpractest/pages/LoginPage';
 import { config } from '../config/env';
-import { AutoTestPage } from '../tests/autotestui/page/AutoTestPage';
+import { AutoTestPage } from '../pages/AutoTestPage';
 
 export type MyFixtures = {
     autotest : Browser;
