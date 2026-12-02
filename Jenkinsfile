@@ -17,13 +17,13 @@ pipeline {
 
         stage('Run Tests APIs') {
             steps {
-                bat 'npx playwright test --project=API'
+                bat 'npx playwright test --project=api'
             }
         }
 
         stage('Run Tests UI') {
             steps {
-                bat 'npx playwright test --project=UI'
+                bat 'npx playwright test --project=ui'
             }
         }
     }

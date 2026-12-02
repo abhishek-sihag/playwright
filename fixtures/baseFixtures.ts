@@ -1,7 +1,4 @@
-import {test as base, Browser, Page, request} from '@playwright/test';
-import { SoftPracPage } from '../tests/softpractest/pages/SoftPracPage';
-import { LoginPage } from '../tests/softpractest/pages/LoginPage';
-import { config } from '../config/env';
+import {test as base, Browser} from '@playwright/test';
 import { AutoTestPage } from '../pages/AutoTestPage';
 
 export type MyFixtures = {

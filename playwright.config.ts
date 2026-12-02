@@ -1,15 +1,17 @@
 import { defineConfig, devices } from '@playwright/test';
 import path from 'path';
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
 import dotenv from 'dotenv';
-dotenv.config();
-dotenv.config({ path: path.resolve(__dirname, `.env.${process.env.ENV ?? 'dev'}`) });
-dotenv.config({ path: path.resolve(__dirname, '.env') });
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+
+const env = process.env.ENV ?? 'dev';
+
+dotenv.config({
+  path: [
+    path.resolve(__dirname, '.env.local'),   // local overrides, highest priority
+    path.resolve(__dirname, `.env.${env}`),  // environment-specific
+    path.resolve(__dirname, '.env'),         // shared defaults
+  ],
+  quiet: true,
+});
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -66,7 +68,7 @@ export default defineConfig({
     },
 
     {
-      name: 'UI',
+      name: 'ui',
       testMatch: 'tests/softpractest/**/*.spec.ts',
       use: {
         ...devices['Desktop Chrome'],
@@ -79,7 +81,7 @@ export default defineConfig({
     },
 
     {
-      name: 'API',
+      name: 'api',
       testDir: './tests/apiTest',
       use: {
         // ❌ no browser settings here
