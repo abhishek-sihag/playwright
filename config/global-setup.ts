@@ -1,6 +1,5 @@
 import { chromium, FullConfig, Browser } from '@playwright/test';
 import * as fs from 'fs';
-import * as path from 'path';
 import { config, AUTH_STATE_DIR, CUSTOMER_AUTH_FILE, ADMIN_AUTH_FILE } from './env';
 
 /**

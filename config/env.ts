@@ -2,8 +2,22 @@ import * as dotenv from 'dotenv';
 import path from 'path';
 import type { TestConfig } from '../tests/types/index';
 
-dotenv.config({ path: path.resolve(__dirname, `../.env.${process.env.ENV ?? 'dev'}`) });
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
+const env = process.env.ENV ?? 'dev';
+
+dotenv.config({
+  path: [
+    path.resolve(__dirname, '../.env.local'),
+    path.resolve(__dirname, `../.env.${env}`), // environment-specific, highest priority
+    path.resolve(__dirname, '../.env'),        // shared defaults
+  ],
+  quiet: true,
+});
+
+const required = ['BASE_URL', 'API_BASE_URL'];
+const missing = required.filter((key) => !process.env[key]);
+if (missing.length) {
+  throw new Error(`Missing env variables: ${missing.join(', ')}`);
+}
 
 function requireEnv(name: string): string {
   const value = process.env[name];

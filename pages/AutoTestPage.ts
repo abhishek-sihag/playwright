@@ -1,4 +1,4 @@
-import { expect, Page, APIRequestContext } from "@playwright/test";
+import { Page, APIRequestContext } from "@playwright/test";
 
 export class AutoTestPage {
     constructor (private page: Page, private request: APIRequestContext) {}

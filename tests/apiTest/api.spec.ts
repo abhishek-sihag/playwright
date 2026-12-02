@@ -1,21 +1,20 @@
 import { test, expect } from '../../fixtures/ApiFixtures';
-import Ajv from 'ajv';
-import * as schema from '../../schemas/product.json'; // Import your schema
+import * as schema from '../../schemas/product.json';
+import { SchemaValidation } from '../../helpers/SchemaValidation';
 
 //For schema validation
-const ajv = new Ajv();
+const schemaValidation = new SchemaValidation();
 
 test.describe('API Automation', () => {
-    test('API get Method', async ({ getApiRes }) => {
+    test('API get Method [API_001]', async ({ getApiRes }) => {
         const json = getApiRes;
-        const validate = ajv.compile(schema);
-        const isValid = validate(json);
+        const isValid = schemaValidation.validateSchema(schema, json);
         expect(isValid).toBe(true);
         console.log(json.id);
         expect(json.id).toBe(1);
     });
 
-    test('Path param', async ({apiContext}) => {
+    test('Path param [API_002]', async ({apiContext}) => {
         const product = 1;
         const res = await apiContext.get(`https://fakestoreapi.com/products/${product}`);
         expect(res.status()).toBe(200);
@@ -23,26 +22,26 @@ test.describe('API Automation', () => {
         expect(body.id).toEqual(1);
     });
 
-    test.skip('Query param', async ({apiContext}) => {
+    test('Query param [API_003]', async ({apiContext}) => {
         const res = await apiContext.get('https://reqres.in/api/users', 
             {
                 params: {
-                    page: 2
+                    page: 1
                 }
             }
         );
-        expect(res.status()).toBe(403);
+        expect(res.status()).toBe(200);
         const body = await res.json();
-        expect(body.id).toEqual(1);
+        expect(body.data[0].id).toEqual(1);
     });
 
-    test('API getAll Method', async ({ getAll }) => {
+    test('API getAll Method [API_004]', async ({ getAll }) => {
         const json = getAll[3];
         console.log(json.title);
         expect(json.title).toEqual('Mens Casual Slim Fit');
     });
 
-    test('Add new product', async({ postProduct }) => {
+    test('Add new product [API_005]', async({ postProduct }) => {
         const code = postProduct;
         console.log(code);
         expect(code).toBe(201);

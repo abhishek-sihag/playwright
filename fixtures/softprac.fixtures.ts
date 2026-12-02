@@ -1,6 +1,6 @@
-import {test as base, Browser, Page, request} from '@playwright/test';
-import { SoftPracPage } from '../tests/softpractest/pages/SoftPracPage';
-import { LoginPage } from '../tests/softpractest/pages/LoginPage';
+import {test as base} from '@playwright/test';
+import { SoftPracPage } from '../pages/SoftPracPage';
+import { LoginPage } from '../pages/LoginPage';
 
 type MyFixtures = {
     softPage : SoftPracPage;
