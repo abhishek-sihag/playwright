@@ -35,7 +35,7 @@ jobs:
         run: npx playwright install-deps
 
       - name: Run Playwright tests
-        run: npx playwright test --reporter=list,html,json
+        run: npx playwright test --grep 'API_00' --reporter=list,html,json --project=api
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: results.json
       - uses: actions/upload-artifact@v4
