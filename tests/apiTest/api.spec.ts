@@ -6,44 +6,53 @@ import { SchemaValidation } from '../../helpers/SchemaValidation';
 const schemaValidation = new SchemaValidation();
 
 test.describe('API Automation', () => {
-    test('API get Method [API_001]', async ({ getApiRes }) => {
-        const json = getApiRes;
-        const isValid = schemaValidation.validateSchema(schema, json);
-        expect(isValid).toBe(true);
-        console.log(json.id);
-        expect(json.id).toBe(1);
-    });
-
-    test('Path param [API_002]', async ({apiContext}) => {
-        const product = 1;
-        const res = await apiContext.get(`https://fakestoreapi.com/products/${product}`);
+    test('API get Method [API_001]', async ({ fakeApi }) => {
+        const { res, body } = await fakeApi.getAll();
         expect(res.status()).toBe(200);
-        const body = await res.json();
-        expect(body.id).toEqual(1);
+        const isValid = schemaValidation.validateSchema(schema, res.json());
+        expect(isValid).toBe(true);
+        expect(body[0].id).toBe(1);
+        expect(body[0].title).toBeTruthy();
     });
 
-    test('Query param [API_003]', async ({apiContext}) => {
-        const res = await apiContext.get('https://reqres.in/api/users', 
+    test('Path param [API_002]', async ({fakeApi}) => {
+        const { body: list } = await fakeApi.getAll();
+        const id = list[0].id;
+
+        const { res, body } = await fakeApi.getById(id);
+        expect(res.status()).toBe(200);
+        expect(body.id).toBe(id);
+    });
+
+    test('Query param [API_003]', async ({fakeApi}) => {
+        const {res, body} = await fakeApi.getAll( 
             {
-                params: {
-                    page: 1
-                }
+                page: 2,
+                limit: 5
             }
         );
         expect(res.status()).toBe(200);
-        const body = await res.json();
-        expect(body.data[0].id).toEqual(1);
+        expect(body[0].category.length).toBeGreaterThan(1);
     });
 
-    test('API getAll Method [API_004]', async ({ getAll }) => {
-        const json = getAll[3];
-        console.log(json.title);
-        expect(json.title).toEqual('Mens Casual Slim Fit');
+    test('API getAll Method [API_004]', async ({ fakeApi }) => {
+        const {res, body} = await fakeApi.getAll();
+        expect(res.ok()).toBeTruthy();
+        expect(body[0].category.length).toBeGreaterThan(1);
     });
 
-    test('Add new product [API_005]', async({ postProduct }) => {
-        const code = postProduct;
-        console.log(code);
-        expect(code).toBe(201);
+    test('Add new product [API_005]', async({ fakeApi }) => {
+        const { res, body } = await fakeApi.create({
+                "title": "MyProd",
+                "price": 0.12,
+                "description": "string",
+                "category": "string",
+                "image": "http://example.com/asd"
+            });
+        const statusCode = res.status;
+        console.log(statusCode);
+        expect(res.status()).toBe(201);
+        expect(body.id).toBeDefined();
+        expect(body.title).toBe('MyProd');
     });
 });

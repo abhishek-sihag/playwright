@@ -1,63 +1,33 @@
-import {test as base, request, APIRequestContext} from '@playwright/test';
-
-interface Rating  {
-    rate : number;
-    count : number;
-};
-interface Product  { //or use: type Product = {}
-    id : number;
-    title : string;
-    description : string;
-    category : string;
-    image : string;
-    rating : Rating;
-};
-
-interface NewProduct  {
-    id : number;
-    title : string;
-    description : string;
-    category : string;
-    image : string;
-};
+import {test as base, APIRequestContext} from '@playwright/test';
+import { FakeApiClient } from '../api/clients/FakeApiClient';
+import { recordCalls, ApiCallLog } from '../helpers/ApiRecorder';
 
 type ApiFix = {
     apiContext : APIRequestContext;
-    getApiRes : Product;
-    getAll : Product[];
-    postProduct : number;
+    fakeApi : FakeApiClient;
 };
 
 export const test = base.extend<ApiFix> ({
-    apiContext : async ({}, use) => {
-        const api = await request.newContext();
+    apiContext : async ({ playwright }, use) => {
+        const api = await playwright.request.newContext({
+            baseURL: process.env.API_URL ?? 'https://fakestoreapi.com'
+        });
         await use(api);
+        await api.dispose();
     },
 
-    getApiRes : async ({apiContext}, use) => {
-        const res = await apiContext.get('https://fakestoreapi.com/products/1');
-        await use(await res.json());
-    },
+    fakeApi: async ({ apiContext }, use, testInfo) => {
+        const calls: ApiCallLog[] = [];
+        await use(new FakeApiClient(recordCalls(apiContext, calls)));
 
-    getAll : async ({apiContext}, use) => {
-        const res = await apiContext.get('https://fakestoreapi.com/products');
-        await use(await res.json());
-    },
-
-    postProduct : async ({apiContext}, use) => {
-        const res = await apiContext.post('https://fakestoreapi.com/products', {
-            data: {
-                "id": 24,
-                "title": "MyProd",
-                "price": 0.12,
-                "description": "string",
-                "category": "string",
-                "image": "http://example.com/asd"
-            }
-            }
-        );
-        await use(res.status());
-    },
+        const last = calls.at(-1);
+        if (last) {
+            await testInfo.attach('last-api-call', {
+            body: JSON.stringify(last, null, 2),
+            contentType: 'application/json',
+    });
+  }
+},
 });
 
 export {expect} from '@playwright/test';
