@@ -53,7 +53,7 @@ export default defineConfig({
     },
     headless: true,
     ignoreHTTPSErrors: true,
-    trace: 'on-first-retry',
+    trace: 'retain-on-failure', // or 'on' / 'on-first-retry'
     screenshot: 'only-on-failure',
     actionTimeout: 15_000,
     navigationTimeout: 30_000,
