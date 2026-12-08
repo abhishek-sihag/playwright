@@ -1,9 +1,14 @@
 pipeline {
     agent any
 
+    parameters {
+        string(name: 'BASE_URL',     defaultValue: '', description: 'UI app URL')
+        string(name: 'API_BASE_URL', defaultValue: '', description: 'API URL')
+    }
+
     environment {
-    BASE_URL       = credentials('base-url')
-    API_BASE_URL   = credentials('api-base-url')
+        BASE_URL          = "${params.BASE_URL}"
+        API_BASE_URL      = "${params.API_BASE_URL}"
     }
 
     stages {
