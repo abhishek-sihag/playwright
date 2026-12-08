@@ -18,7 +18,7 @@ pipeline {
         stage('Check env') {
             steps {
                 bat '''
-                  for %%v in (BASE_URL API_BASE_URL CUSTOMER_EMAIL ADMIN_EMAIL CUSTOMER_PASSWORD ADMIN_PASSWORD) do (
+                  for %%v in (BASE_URL API_BASE_URL) do (
                     if defined %%v (echo %%v is set) else (echo %%v is EMPTY)
                   )
                 '''
