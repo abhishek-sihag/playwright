@@ -1,5 +1,5 @@
 import {test as base, APIRequestContext} from '@playwright/test';
-import { FakeApiClient } from '../../api/clients/FakeApiClient';
+import { FakeApiClient } from '../api/clients/FakeApiClient';
 import { recordCalls, ApiCallLog } from '../helpers/ApiRecorder';
 
 type ApiFix = {
