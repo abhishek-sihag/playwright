@@ -1,6 +1,6 @@
 import { chromium, FullConfig, Browser } from '@playwright/test';
 import * as fs from 'fs';
-import { config, AUTH_STATE_DIR, CUSTOMER_AUTH_FILE, ADMIN_AUTH_FILE } from '../config/env';
+import { config, AUTH_STATE_DIR, CUSTOMER_AUTH_FILE, ADMIN_AUTH_FILE } from './env';
 
 /**
  * Global setup runs once before all tests.
