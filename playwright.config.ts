@@ -42,8 +42,8 @@ export default defineConfig({
   ],
 
   // Global setup and teardown
-  globalSetup: './scripts/global-setup.ts',
-  globalTeardown: './scripts/global-teardown.ts',
+  globalSetup: './config/global-setup.ts',
+  globalTeardown: './config/global-teardown.ts',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
@@ -69,7 +69,7 @@ export default defineConfig({
 
     {
       name: 'ui',
-      testMatch: 'tests/softpractest/**/*.spec.ts',
+      testMatch: 'tests/ui/**/*.spec.ts',
       use: {
         ...devices['Desktop Chrome'],
         baseURL: 'https://practicesoftwaretesting.com',
@@ -81,16 +81,29 @@ export default defineConfig({
     },
 
     {
+      name: 'ui-firefox',
+      testMatch: 'tests/ui/**/*.spec.ts',
+      use: {
+        ...devices['Desktop Firefox'],
+        baseURL: 'https://practicesoftwaretesting.com',
+        storageState: 'test-results/.auth/customer.json',
+        headless: true,
+        screenshot: 'only-on-failure',
+        video: 'retain-on-failure'
+      }
+    },
+
+    {
       name: 'api',
-      testDir: './tests/apiTest',
+      testDir: './tests/api',
       use: {
         // ❌ no browser settings here
       }
     },
 
     {
-      name: 'UI2',
-      testMatch: 'tests/autotestui/**/*.spec.ts',
+      name: 'auto-ui',
+      testMatch: 'tests/auto-ui/*.spec.ts',
       use: {
         ...devices['Desktop Chrome'],
         baseURL: 'https://testautomationpractice.blogspot.com/',
@@ -99,15 +112,6 @@ export default defineConfig({
         video: 'retain-on-failure'
       }
     }
-    // {
-    //   name: 'chromium',
-    //   use: { ...devices['Desktop Chrome'] },
-    // },
-
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
 
     // {
     //   name: 'webkit',
