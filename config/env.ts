@@ -1,6 +1,6 @@
 import * as dotenv from 'dotenv';
 import path from 'path';
-import type { TestConfig } from '../tests/types/index';
+import type { TestConfig } from '../src/types/index';
 
 const env = process.env.ENV ?? 'dev';
 

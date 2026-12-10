@@ -1,6 +1,6 @@
-import { test, expect } from '../../fixtures/ApiFixtures';
-import * as schema from '../../schemas/product.json';
-import { SchemaValidation } from '../../helpers/SchemaValidation';
+import { test, expect } from '../../src/fixtures/ApiFixtures';
+import * as schema from '../../src/schemas/product.json';
+import { SchemaValidation } from '../../src/helpers/SchemaValidation';
 
 //For schema validation
 const schemaValidation = new SchemaValidation();

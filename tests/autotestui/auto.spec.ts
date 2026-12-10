@@ -1,6 +1,6 @@
-import {test, expect} from '../../fixtures/baseFixtures';
-import {readExcel} from '../../utils/excelReader';
-import { AutoTestPage } from '../../pages/AutoTestPage';
+import {test, expect} from '../../src/fixtures/uiFixtures';
+import {readExcel} from '../../src/utils/excelReader';
+import { AutoTestPage } from '../../src/pages/AutoTestPage';
 
 const testData = readExcel('test-data/form_data_20_rows.xlsx');
 

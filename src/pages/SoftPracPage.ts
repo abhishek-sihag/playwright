@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { BasePage } from "../pages/base/BasePage";
+import { BasePage } from "./base/BasePage";
 
 export class SoftPracPage extends BasePage {
 
@@ -9,6 +9,7 @@ export class SoftPracPage extends BasePage {
     readonly addToCart : Locator;
     readonly sort : Locator;
     readonly priceSliderMax : Locator;
+    readonly productPrice : Locator;
 
     constructor(page: Page) {
         super(page);
@@ -18,6 +19,7 @@ export class SoftPracPage extends BasePage {
         this.addToCart = page.getByText('Add to Cart');
         this.sort = page.locator('[data-test="sort"]');
         this.priceSliderMax = page.getByRole('slider', {name: 'ngx-slider-max'});
+        this.productPrice = page.locator("[data-test='product-price']");
     }
 
     async goto() {
@@ -32,11 +34,17 @@ export class SoftPracPage extends BasePage {
         await this.contact.click();
     }
 
-    async productSort() {
-        //await this.page.waitForResponse('**/products?sort**');
-        await this.page.pause();
+    async productSortHightToLow() {
         await this.sort.selectOption('Price (High - Low)');
-        await this.page.getByTestId('product-price').first().waitFor({state: 'visible'});
+        await this.productPrice.first().waitFor({state: 'visible'});
+    }
+
+    async productPriceVisible(): Promise<boolean> {
+        return await this.productPrice.first().isVisible();
+    }
+
+    async getProductPriceVisible(): Promise<string | null> {
+        return await this.productPrice.first().textContent();
     }
 
     async addBoltToCart() : Promise<string> {

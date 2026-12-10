@@ -1,7 +1,5 @@
-import { test, expect } from '../../fixtures/softprac.fixtures';
-import { DataGenerator } from '../../utils/DataGenerator';
+import { test, expect } from '../../src/fixtures/uiFixtures';
 import { config } from '../../config/env';
-import { LoginPage } from '../../pages/LoginPage';
 
 test.describe('Login Page', () => {
 
@@ -57,59 +55,3 @@ test.describe('Login Page', () => {
     await expect(page).toHaveURL(/forgot-password/);
   });
 });
-
-// test.describe('Register Page', () => {
-
-//   test.beforeEach(async ({ registerPage }) => {
-//     await registerPage.goto();
-//   });
-
-//   test('should display registration form @smoke', async ({ registerPage }) => {
-//     await expect(registerPage.firstNameInput).toBeVisible();
-//     await expect(registerPage.emailInput).toBeVisible();
-//     await expect(registerPage.registerBtn).toBeVisible();
-//   });
-
-//   test('should register new user with valid data @smoke', async ({ registerPage }) => {
-//     const userData = {
-//       firstName: DataGenerator.registerPayload().first_name,
-//       lastName: DataGenerator.registerPayload().last_name,
-//       dob: '1990-01-15',
-//       address: DataGenerator.addressData().address,
-//       postcode: DataGenerator.addressData().postcode,
-//       city: DataGenerator.addressData().city,
-//       state: DataGenerator.addressData().state,
-//       country: 'US',
-//       phone: '5551234567',
-//       email: DataGenerator.uniqueEmail(),
-//       password: 'Test@12345!',
-//     };
-
-//     await registerPage.registerUser(userData);
-//     await registerPage.expectRegistrationSuccess();
-//   });
-
-//   test('should show error for duplicate email @regression', async ({ registerPage }) => {
-//     const payload = {
-//       firstName: 'Test',
-//       lastName: 'User',
-//       dob: '1990-01-01',
-//       address: '123 Main St',
-//       postcode: '12345',
-//       city: 'New York',
-//       state: 'NY',
-//       country: 'US',
-//       phone: '5551234567',
-//       email: config.users.customer.email, // already registered
-//       password: 'Test@12345!',
-//     };
-
-//     await registerPage.registerUser(payload);
-//     await registerPage.expectGeneralError();
-//   });
-
-//   test('should show validation errors for empty form @regression', async ({ registerPage }) => {
-//     await registerPage.submitForm();
-//     await registerPage.expectFieldError('firstName');
-//   });
-// });

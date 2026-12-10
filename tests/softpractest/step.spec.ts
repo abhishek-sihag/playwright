@@ -1,34 +1,26 @@
-import {test, expect, Page} from '@playwright/test';
+import { Page} from '@playwright/test';
+import { test, expect } from '../../src/fixtures/uiFixtures';
 
 test.describe('Test', () => {
-    test.beforeEach('Before each', async ({page}) => {
-        await page.goto('https://practicesoftwaretesting.com/');
+    test.beforeEach('Before each', async ({softPage}) => {
+        await softPage.goto();
     });
 
-    async function sortPro(page: Page){
-    await page.locator('[data-test="sort"]').selectOption('Price (High - Low)');
-    }
-
-    test('sort the prodicts @smoke', async ({page}) => {
-        await sortPro(page);
+    test('[STEPS_01] sort the prodicts @smoke', async ({softPage}) => {
+        await softPage.productSortHightToLow();
     });
 
-    async function productPrice(page: Page) {
-        await sortPro(page);
-        await expect(page.locator('[data-test="product-price"]').first()).toBeVisible();
-        await expect(page.locator('[data-test="product-price"]').first()).toHaveText('$89.55');
-    }
-
-    test('verify the product max price slide afterwards @smoke', async ({page}) => {
-        await sortPro(page);
-        await expect(page.locator('[data-test="product-price"]').first()).toBeVisible();
-        await expect(page.locator('[data-test="product-price"]').first()).toHaveText('$89.55');
+    test('[STEPS_02] verify the product max price slide afterwards @smoke', async ({softPage}) => {
+        await softPage.productSortHightToLow();
+        await softPage.productPriceVisible();
+        await expect(softPage.productPrice.first()).toHaveText('$89.55');
     });
 
-    test('rating visible on ui @smoke', async ({page}) => {
-        await productPrice(page);
-        await expect(page.locator('[data-test="co2-rating-badge"]').first()).toBeVisible();
-        await page.locator('[data-test="co2-rating-badge"]').first().hover();
-        await expect(page.getByTitle('A = most environmentally friendly, E = higher environmental impact').first()).toBeVisible();
+    test('[STEPS_03] rating visible on ui @smoke', async ({softPage}) => {
+        await softPage.productSortHightToLow();
+        await softPage.productPriceVisible();
+        await expect(softPage.page.locator('[data-test="co2-rating-badge"]').first()).toBeVisible();
+        await softPage.page.locator('[data-test="co2-rating-badge"]').first().hover();
+        await expect(softPage.page.getByTitle('A = most environmentally friendly, E = higher environmental impact').first()).toBeVisible();
     });
 });

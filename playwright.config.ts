@@ -42,8 +42,8 @@ export default defineConfig({
   ],
 
   // Global setup and teardown
-  globalSetup: './config/global-setup.ts',
-  globalTeardown: './config/global-teardown.ts',
+  globalSetup: './scripts/global-setup.ts',
+  globalTeardown: './scripts/global-teardown.ts',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */

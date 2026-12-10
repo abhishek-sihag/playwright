@@ -17,9 +17,10 @@
   "include": [
     "tests",
     "**/*.ts",
-    "pages",
+    "src/pages",
+    "sripts/*.ts",
     "utils",
     "playwright.config.ts", 
-    "fixtures/baseFixtures.ts",
-    "fixtures/softprac.fixtures.ts"  ]
+    "src/fixtures/baseFixtures.ts",
+    "src/fixtures/uiFixtures.ts", "src/types"  ]
 }
